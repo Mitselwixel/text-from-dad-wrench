@@ -10,6 +10,10 @@ LINE = (
 
 
 def main() -> None:
+    # The bounty caps the line at 160 characters; fail loudly rather
+    # than ship a text that would be cut off mid-grunt.
+    if len(LINE) > 160:
+        raise SystemExit(f"line is {len(LINE)} chars, over the 160 cap")
     os.umask(0o022)
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
